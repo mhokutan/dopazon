@@ -20,6 +20,10 @@ commit messages stay in English.
   low activity. `.github/workflows/keep-supabase-awake.yml` reads one public
   row every day (publishable key from `shared.js`, no secret). A red run
   means the project is probably paused: unpause it in the dashboard.
+  The same job re-enables itself through the API on every run, because
+  GitHub turns off scheduled workflows after 60 days without commits.
+  Supabase still sent one "scheduled to be paused" email (2026-10-30) while
+  the daily read was green; it never actually paused.
 - Local preview: `npx serve -p 5500 .` (note: `serve` strips `.html` and drops
   the query string on redirect — open `/product?id=s1`, not `/product.html?id=s1`).
 
@@ -247,6 +251,11 @@ was verified. Small focused commits.
 - Traffic: no new signup since 2026-08-23. On 2026-10-07 Thomas came back and
   created a **duplicate** "Plum Fingerboards" store just to fix a typo in its
   tagline — the site has no way to view or edit your own store.
+  Checked 2026-12-05 (public tables only): still 9 profiles, last signup
+  2026-08-23, last daily-drop check-in 2026-10-17, only one store left,
+  no user products, confessions or suggestions. Visits, orders and
+  feedback were not readable from the session (no GA access; Supabase MCP
+  had no permission).
 
 ## Roadmap (in priority order)
 

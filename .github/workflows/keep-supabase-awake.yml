@@ -10,8 +10,11 @@
 # If the project is already paused the request fails and the run turns red;
 # GitHub then emails the repo owner. Unpause it from the Supabase dashboard.
 #
-# Note: GitHub disables scheduled workflows after 60 days without commits
-# in a public repo. If that happens, re-enable it in the Actions tab.
+# GitHub disables scheduled workflows after 60 days without commits in a
+# public repo. The last step re-enables this workflow through the API on
+# every run so that never happens (the same trick keepalive-workflow uses,
+# no dummy commits). If it still gets disabled, re-enable it in the Actions
+# tab.
 name: Keep Supabase awake
 
 on:
@@ -21,6 +24,7 @@ on:
 
 permissions:
   contents: read
+  actions: write   # only for the keep-enabled step below
 
 jobs:
   ping:
@@ -47,3 +51,12 @@ jobs:
           done
           echo "::error::Supabase did not answer with 200. The project may be paused; check https://supabase.com/dashboard/project/jtsifootrchbsgrldfxk"
           exit 1
+
+      - name: Keep this workflow enabled
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/keep-supabase-awake.yml/enable" \
+            && echo "workflow kept enabled" \
+            || echo "::warning::Could not re-enable the workflow; it may be disabled after 60 days without commits."
