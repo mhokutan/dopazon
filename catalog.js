@@ -6,7 +6,7 @@
 
 // img:null means the card shows the product's emoji. On 2026-10-12 every
 // photo was checked at 404-1400px: photos with a logo, a brand wordmark or
-// a recognisable branded design (cars, consoles, Apple devices, LEGO, real
+// a recognisable branded design (cars, consoles, branded phones and laptops, toy bricks, real
 // book covers, cosmetics labels...), or that did not show the product at
 // all, were removed. Add a photo back only after a full-size brand check.
 const DZ_CATALOG = [

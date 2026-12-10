@@ -72,23 +72,14 @@
   .specs-table td:first-child{font-weight:700;width:40%;color:#555;}
   /* Reviews */
   .reviews-section{background:#fff;border-radius:4px;padding:20px;margin-top:15px;}
-  .review-summary{display:flex;gap:20px;align-items:center;margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid #eee;}
-  .rating-big-num{font-size:50px;font-weight:700;color:#1C1433;line-height:1;}
-  .rating-bars{flex:1;}
-  .rating-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:12px;color:#5B3FD0;cursor:pointer;}
-  .rating-bar-row:hover{text-decoration:underline;}
-  .bar-track{flex:1;height:10px;background:#eee;border-radius:4px;overflow:hidden;}
-  .bar-fill{height:100%;background:#A98BFF;border-radius:4px;}
+  .parody-note{font-size:13px;color:#555;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #eee;}
+  .parody-tag{display:inline-block;font-size:11px;font-weight:700;color:#5B3FD0;background:#F3F1F8;border-radius:999px;padding:1px 8px;margin-left:4px;}
   .review-card{padding:15px 0;border-bottom:1px solid #eee;}
   .review-card:last-child{border:none;}
   .reviewer-name{font-weight:700;font-size:14px;margin-bottom:4px;}
   .review-stars{color:#A98BFF;font-size:13px;margin-bottom:4px;}
   .review-title{font-weight:700;font-size:14px;margin-bottom:6px;}
   .review-body{font-size:13px;color:#333;line-height:1.5;}
-  .review-date{font-size:12px;color:#777;margin-top:6px;}
-  .helpful-row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:#555;}
-  .helpful-btn{border:1px solid #ddd;background:#fff;border-radius:4px;padding:3px 10px;cursor:pointer;font-size:12px;}
-  .helpful-btn:hover{background:#eee;}
   /* Right: Buy Box */
   .buy-box{background:#fff;border:1px solid #E6E1F0;border-radius:20px;padding:20px;height:fit-content;position:sticky;top:80px;}
   .buy-box-price{font-size:28px;font-weight:700;color:#C8104F;margin-bottom:4px;}
@@ -182,10 +173,9 @@
     <h1 class="product-title" id="productTitle">Loading product...</h1>
     <div class="rating-row">
       <span class="stars-big" id="starsDisplay">★★★★★</span>
-      <span class="rating-num" id="ratingNum" onclick="scrollToReviews()">4.8</span>
+      <span class="rating-num" id="ratingNum" onclick="scrollToReviews()">4.5</span>
       <span style="color:#ddd;">|</span>
-      <span class="review-count-big" onclick="scrollToReviews()" id="reviewCountDisplay">0 ratings</span>
-      <span style="color:#ddd;">|</span>
+      <span class="review-count-big" onclick="scrollToReviews()">Joke rating, not from real customers</span>
 
     </div>
     <div class="sold-by">From <a href="shop.html" id="storeName">Dopazon Store</a> · Shipped from nowhere, on purpose</div>
@@ -281,21 +271,8 @@
 <!-- Reviews -->
 <div style="max-width:1200px;margin:0 auto;padding:0 15px;">
   <div class="reviews-section" id="reviewsSection">
-    <h2 style="font-size:20px;margin-bottom:15px;">Customer Reviews</h2>
-    <div class="review-summary">
-      <div style="text-align:center;">
-        <div class="rating-big-num" id="bigRatingNum">4.8</div>
-        <div style="color:#A98BFF;font-size:20px;">★★★★★</div>
-        <div style="font-size:12px;color:#555;">out of 5</div>
-      </div>
-      <div class="rating-bars">
-        <div class="rating-bar-row"><span>5 ★</span><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div><span style="color:#555;">72%</span></div>
-        <div class="rating-bar-row"><span>4 ★</span><div class="bar-track"><div class="bar-fill" style="width:18%"></div></div><span style="color:#555;">18%</span></div>
-        <div class="rating-bar-row"><span>3 ★</span><div class="bar-track"><div class="bar-fill" style="width:6%"></div></div><span style="color:#555;">6%</span></div>
-        <div class="rating-bar-row"><span>2 ★</span><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div><span style="color:#555;">2%</span></div>
-        <div class="rating-bar-row"><span>1 ★</span><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div><span style="color:#555;">2%</span></div>
-      </div>
-    </div>
+    <h2 style="font-size:20px;margin-bottom:6px;">Parody reviews</h2>
+    <p class="parody-note">These are jokes written by Dopazon, not real customers. Nobody here bought anything, and the stars are part of the bit.</p>
     <div id="reviewsList"></div>
   </div>
 
@@ -440,8 +417,6 @@ function renderProduct(p) {
   document.getElementById('bbSeller').textContent = p.store || 'Dopazon Store';
   document.getElementById('starsDisplay').textContent = '★'.repeat(Math.floor(p.stars||4.5)) + '☆'.repeat(5-Math.floor(p.stars||4.5));
   document.getElementById('ratingNum').textContent = (p.stars||4.5).toFixed(1);
-  document.getElementById('bigRatingNum').textContent = (p.stars||4.5).toFixed(1);
-  document.getElementById('reviewCountDisplay').textContent = (p.reviews||0).toLocaleString() + ' ratings';
   document.getElementById('priceWas').textContent = 'Was: $' + p.price.toLocaleString() + '.00';
   document.getElementById('priceSave').textContent = 'You save: $' + p.price.toLocaleString() + '.00 (100%)';
   document.getElementById('bbWas').textContent = 'Was: $' + p.price.toLocaleString();
@@ -496,11 +471,9 @@ function generateReviews(p) {
   document.getElementById('reviewsList').innerHTML = reviewTemplates.map(r => `
     <div class="review-card">
       <div class="reviewer-name">${r.name}</div>
-      <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)} <strong>Certified impulse</strong></div>
+      <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)} <span class="parody-tag">Parody</span></div>
       <div class="review-title">${r.title}</div>
       <div class="review-body">${r.body}</div>
-      <div class="review-date">Reviewed ${r.days} days ago</div>
-      <div class="helpful-row">Was this helpful? <button class="helpful-btn" onclick="this.textContent='✓ Yes ('+((parseInt(this.textContent.match(/\d+/)?.[0]||0))+1)+')'">Yes (${Math.floor(Math.random()*50+5)})</button> <button class="helpful-btn">No (${Math.floor(Math.random()*5)})</button></div>
     </div>`).join('');
 }
 

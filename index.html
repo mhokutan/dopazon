@@ -403,8 +403,8 @@
 <script src="dzstore.js"></script>
 <script>
 // The homepage used to keep its own copy of the catalogue. That copy never
-// went through the brand audit, so Nike, Gucci and an iPhone were still on the
-// front page long after the shop was cleaned. Source it from catalog.js so
+// went through the brand audit, so branded sneakers, bags and phones were
+// still on the front page long after the shop was cleaned. Source it from catalog.js so
 // there is one catalogue and one audit.
 const PRODUCTS = DZ_PRODUCTS;
 
@@ -477,7 +477,7 @@ function renderRow(containerId, items){
       ${p.img?`<img src="${escHtml(dzImg(p.img,400))}" alt="" loading="lazy" data-emoji="${escHtml(p.emoji)}" onerror="imgFallback(this)">`:`<div class="pcard-emoji">${escHtml(p.emoji)}</div>`}
       <div class="pcard-title"><a class="card-link" href="product.html?id=${encodeURIComponent(p.id)}">${escHtml(p.title)}</a></div>
       <div class="pcard-stars">${'★'.repeat(Math.floor(p.stars))}${'☆'.repeat(5-Math.floor(p.stars))}</div>
-      <div class="pcard-reviews">(${p.reviews.toLocaleString()})</div>
+      <div class="pcard-reviews">Joke rating</div>
       <div class="pcard-price-orig">Was $${p.price.toLocaleString()}</div>
       <div class="pcard-free">FREE</div>
       <div class="pcard-prime">✓ Free forever</div>

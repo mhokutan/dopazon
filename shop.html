@@ -193,7 +193,7 @@
         <label for="sortSelect" style="font-size:13px;">Sort by:</label>
         <select class="sort-select" id="sortSelect" onchange="renderProducts(_lastSearchQ)">
           <option value="featured">Featured</option>
-          <option value="rating">Avg. Customer Review</option>
+          <option value="rating">Joke rating</option>
           <option value="newest">Newest Arrivals</option>
         </select>
       </div>
@@ -385,7 +385,7 @@ function renderProducts(searchQ, keepPage) {
         : `<div class="product-img">${escHtml(p.emoji||EMOJIS[p.category]||'📦')}</div>`}
       <div class="product-title"><a class="card-link" href="product.html?id=${encodeURIComponent(p.id)}" onclick="event.stopPropagation()">${escHtml(p.title)}</a></div>
       <div class="stars">${'★'.repeat(Math.floor(p.stars||4.5))}${'☆'.repeat(5-Math.floor(p.stars||4.5))}</div>
-      <div class="review-count">(${(p.reviews||Math.floor(Math.random()*5000+100)).toLocaleString()} reviews)</div>
+      <div class="review-count">Joke rating</div>
       <div class="price-original">Was: $${p.price.toLocaleString()}.00</div>
       <div class="price-free">FREE</div>
       <div class="price-saved">Save $${p.price.toLocaleString()} (100%)</div>
