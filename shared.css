@@ -154,3 +154,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* Dopamine look: soft cards and rounded product photos */
 .product-img img,.pcard img,.pcard-img img{border-radius:12px;}
 .product-card:hover,.pcard:hover{box-shadow:0 6px 22px rgba(91,63,208,.16);}
+
+/* Legal links (Privacy, Terms, Cookie settings) in every footer */
+.dz-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;margin-top:8px;font-size:13px;}
+.dz-legal a,.dz-legal button{color:inherit;background:none;border:0;padding:8px 2px;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;}
+.dz-legal a:hover,.dz-legal button:hover{color:var(--pink-deep,#E0156B);}
+#footer .dz-legal a,#footer .dz-legal button{color:#E9E4F7;}
+#footer .dz-legal a:hover,#footer .dz-legal button:hover{color:#fff;}
+.dz-legal-foot{padding:24px 16px 84px;text-align:center;color:#3d3554;}

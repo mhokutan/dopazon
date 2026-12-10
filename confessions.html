@@ -21,8 +21,7 @@
 <meta property="og:url" content="https://www.dopazon.com/confessions">
 <link rel="stylesheet" href="shared.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js" integrity="sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok" crossorigin="anonymous"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-D7NNBGKNB3"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-D7NNBGKNB3');</script>
+<!-- Google Analytics loads from shared.js, only after cookie consent. -->
 <style>
   .confession-hero{background:linear-gradient(135deg,#1C1433,#1a2a3a);color:#fff;padding:35px 20px;text-align:center;}
   .confession-hero h1{font-size:36px;font-weight:700;margin-bottom:8px;}
@@ -198,6 +197,8 @@
 </div>
 
 <div class="cart-toast" id="cartToast"></div>
+
+<footer class="dz-legal-foot"><nav class="dz-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><button type="button" data-dz-cookie-settings>Cookie settings</button></nav></footer>
 
 <script src="shared.js"></script>
 <script>
@@ -387,7 +388,7 @@ async function submitConfession() {
     // Reset
     ['confItem','confAmount','confStory'].forEach(id => document.getElementById(id).value = '');
     showToast(`💬 Confessed! You saved $${amount.toLocaleString()} today.`);
-    gtag('event','confession_submit',{value: amount});
+    dzTrack('confession_submit',{value: amount});
   } catch (err) {
     showError('Could not save confession. Please try again.');
     console.error(err);

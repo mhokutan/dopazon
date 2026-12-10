@@ -15,7 +15,11 @@ commit messages stay in English.
 - **Supabase** (project ref `jtsifootrchbsgrldfxk`): Auth (email + password,
   email confirmation ON), Postgres with RLS, accessed from the browser with
   `@supabase/supabase-js@2` from jsDelivr and the public anon key.
-- Google Analytics `G-D7NNBGKNB3` on every page.
+- Google Analytics `G-D7NNBGKNB3`, loaded by `shared.js` **only after cookie
+  consent** (`dz_consent` in localStorage; banner + footer "Cookie settings").
+  Never put the gtag snippet back in a page `<head>`.
+- `privacy.html` / `terms.html`: keep them true to what the site collects;
+  every page footer links them (`.dz-legal`). Open TODOs are marked `.todo`.
 - Supabase is on the **free plan**: it pauses the project after ~7 days of
   low activity. `.github/workflows/keep-supabase-awake.yml` reads one public
   row every day (publishable key from `shared.js`, no secret). A red run

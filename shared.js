@@ -79,6 +79,113 @@ function showToast(msg, duration=2500){
   _dzToastTimer=setTimeout(()=>t.style.display='none',duration);
 }
 
+// ===== COOKIE CONSENT + GOOGLE ANALYTICS =====
+// GA4 is the only thing on the site that sets cookies. It is NOT in the
+// pages any more: it loads here, and only after the visitor clicks
+// "Accept". "Reject" means gtag.js is never requested. The choice is kept
+// in localStorage (dz_consent = granted | denied) and can be changed from
+// any "Cookie settings" link (data-dz-cookie-settings) in a footer.
+const DZ_GA_ID = 'G-D7NNBGKNB3';
+const DZ_CONSENT_KEY = 'dz_consent';
+function dzGetConsent(){
+  try{ const v = localStorage.getItem(DZ_CONSENT_KEY); return v==='granted'||v==='denied' ? v : null; }
+  catch(e){ return null; }
+}
+function dzSetConsent(v){ try{ localStorage.setItem(DZ_CONSENT_KEY, v); }catch(e){} }
+let _dzGaLoaded = false;
+function dzLoadGA(){
+  window['ga-disable-'+DZ_GA_ID] = false;
+  if(_dzGaLoaded) return;
+  _dzGaLoaded = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', DZ_GA_ID);
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + DZ_GA_ID;
+  document.head.appendChild(s);
+}
+// After a change from Accept to Reject: stop sending and remove GA cookies.
+function dzStopGA(){
+  window['ga-disable-'+DZ_GA_ID] = true;
+  const host = location.hostname, root = host.replace(/^www\./,'');
+  document.cookie.split(';').forEach(c=>{
+    const name = c.split('=')[0].trim();
+    if(!/^_ga/.test(name) && name!=='_gid') return;
+    ['', host, '.'+root].forEach(d=>{
+      document.cookie = name+'=; Max-Age=0; path=/' + (d ? '; domain='+d : '');
+    });
+  });
+}
+function dzCloseCookieBanner(){
+  const b = document.getElementById('dz-cookie');
+  if(b) b.hidden = true;
+}
+function dzCookieChoice(v){
+  dzSetConsent(v);
+  if(v==='granted') dzLoadGA(); else dzStopGA();
+  dzCloseCookieBanner();
+}
+function dzOpenCookieBanner(){
+  let b = document.getElementById('dz-cookie');
+  if(!b){
+    const st = document.createElement('style');
+    st.textContent = `
+      #dz-cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:10001;max-width:560px;margin:0 auto;background:#fff;color:#1C1433;border:1px solid #E4E0EE;border-radius:16px;box-shadow:0 10px 40px rgba(28,20,51,.22);padding:18px 18px 16px;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;}
+      #dz-cookie[hidden]{display:none;}
+      #dz-cookie h2{font-size:16px;margin:0 0 6px;}
+      #dz-cookie p{margin:0 0 12px;color:#3d3554;}
+      #dz-cookie a{color:#5B3FD0;font-weight:600;}
+      #dz-cookie .dz-ck-now{font-size:12px;color:#6b6480;margin:-6px 0 12px;}
+      #dz-cookie .dz-ck-row{display:flex;gap:10px;flex-wrap:wrap;}
+      #dz-cookie button{flex:1 1 140px;min-height:44px;border-radius:999px;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;padding:10px 16px;}
+      #dz-cookie .dz-ck-yes{background:#1C1433;color:#fff;border:2px solid #1C1433;}
+      #dz-cookie .dz-ck-no{background:#fff;color:#1C1433;border:2px solid #1C1433;}
+      #dz-cookie button:focus-visible{outline:3px solid #FF4F8B;outline-offset:2px;}`;
+    document.head.appendChild(st);
+    b = document.createElement('section');
+    b.id = 'dz-cookie';
+    b.setAttribute('role','region');
+    b.setAttribute('aria-label','Cookie choice');
+    b.innerHTML = `
+      <h2>Analytics cookies?</h2>
+      <p>With your OK we use Google Analytics to count visits and see which pages work. It sets cookies and sends your usage data to Google. Say no and it never loads. The site works the same either way. <a href="privacy.html#cookies">Privacy policy</a></p>
+      <p class="dz-ck-now" id="dz-ck-now"></p>
+      <div class="dz-ck-row">
+        <button type="button" class="dz-ck-no" data-dz-consent="denied">Reject</button>
+        <button type="button" class="dz-ck-yes" data-dz-consent="granted">Accept</button>
+      </div>`;
+    document.body.appendChild(b);
+    b.addEventListener('click', e=>{
+      const btn = e.target.closest('[data-dz-consent]');
+      if(btn) dzCookieChoice(btn.getAttribute('data-dz-consent'));
+    });
+  }
+  const now = dzGetConsent();
+  const nowEl = document.getElementById('dz-ck-now');
+  nowEl.textContent = now ? 'Your current choice: ' + (now==='granted' ? 'accepted' : 'rejected') + '.' : '';
+  nowEl.hidden = !now;
+  b.hidden = false;
+  return b;
+}
+document.addEventListener('click', e=>{
+  const a = e.target.closest && e.target.closest('[data-dz-cookie-settings]');
+  if(!a) return;
+  e.preventDefault();
+  const b = dzOpenCookieBanner();
+  const first = b.querySelector('button');
+  if(first) first.focus();
+});
+(function initConsent(){
+  const c = dzGetConsent();
+  if(c==='granted') dzLoadGA();
+  else if(c===null){
+    if(document.body) dzOpenCookieBanner();
+    else document.addEventListener('DOMContentLoaded', dzOpenCookieBanner);
+  }
+})();
+
 // ===== ANALYTICS: GA4 funnel =====
 // Event names and parameters are listed in CLAUDE.md ("Analytics"). Every
 // funnel event uses GA4's recommended ecommerce shape with value 0 (nothing
