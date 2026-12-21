@@ -37,7 +37,7 @@
   .book-author{font-size:12px;color:#555;margin-bottom:4px;}
   .book-genre{display:inline-block;background:#d8f3dc;color:#2d6a4f;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-bottom:8px;}
   .book-stars{color:#A98BFF;font-size:12px;margin-bottom:6px;}
-  .book-price{text-decoration:line-through;color:#aaa;font-size:12px;}
+  .book-price{color:#aaa;font-size:12px;}
   .book-free{color:#2d6a4f;font-weight:700;font-size:18px;margin-bottom:8px;}
   .read-btn{margin-top:auto;width:100%;background:#2d6a4f;color:#fff;border:none;border-radius:6px;padding:9px;font-size:13px;font-weight:700;cursor:pointer;}
   .read-btn:hover{background:#52b788;}
@@ -128,7 +128,7 @@ function renderBooks(arr, id) {
         <div class="book-author">by ${b.author}</div>
         <span class="book-genre">${b.genre}</span>
         <div class="book-stars">★★★★★ ${b.stars}</div>
-        <div class="book-price">Was: $${b.price}.00</div>
+        <div class="book-price">Pretend price: $${b.price}</div>
         <div class="book-free">FREE</div>
         <button class="read-btn" onclick="readBook('${b.title}')">Read Now</button>
       </div>

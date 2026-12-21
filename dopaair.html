@@ -42,7 +42,7 @@
   .flight-meta{font-size:12px;color:#777;}
   .flight-class{background:#e8f4fd;color:#0077b6;font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px;}
   .flight-price{text-align:right;}
-  .price-was{text-decoration:line-through;color:#aaa;font-size:13px;}
+  .price-was{color:#aaa;font-size:13px;}
   .price-free{font-size:26px;font-weight:800;color:#0077b6;}
   .book-btn{background:#0077b6;color:#fff;border:none;border-radius:6px;padding:9px 20px;font-size:13px;font-weight:700;cursor:pointer;margin-top:6px;display:block;white-space:nowrap;}
   .book-btn:hover{background:#005f94;}
@@ -79,8 +79,8 @@
 
 <div class="svc-hero">
   <h1>✈️ DopaAir</h1>
-  <p>First class to anywhere on Earth. Every seat upgraded. Every ticket free.</p>
-  <button class="svc-hero-btn" onclick="showToast('✈️ Boarding pass issued! Gate: Dopamine. Seat: 1A. Cost: $0.00');launchConfetti();">Book a Flight — Free</button>
+  <p>First class to anywhere on Earth, in your imagination. Every seat upgraded. Every ticket $0, and none of them fly.</p>
+  <button class="svc-hero-btn" onclick="showToast('✈️ Pretend boarding pass issued! Gate: Dopamine. Seat: 1A. Plane: imaginary. Cost: $0.00');launchConfetti();">Book a Flight — Free</button>
 </div>
 
 <div class="main">
@@ -132,7 +132,7 @@ document.getElementById('flightsList').innerHTML = FLIGHTS.map(f => `
     </div>
     <div><span class="flight-class">${f.class}</span></div>
     <div class="flight-price">
-      <div class="price-was">Was: $${f.was.toLocaleString()}</div>
+      <div class="price-was">Pretend price: $${f.was.toLocaleString()}</div>
       <div class="price-free">FREE</div>
       <button class="book-btn" onclick="bookFlight('${f.from}','${f.to}','${f.airline}')">Book Now</button>
     </div>

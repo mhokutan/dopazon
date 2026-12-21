@@ -39,7 +39,7 @@
   .item-name{font-size:13px;font-weight:700;margin-bottom:3px;line-height:1.4;}
   .item-sub{font-size:11px;color:#777;margin-bottom:6px;}
   .item-stars{color:#A98BFF;font-size:12px;margin-bottom:6px;}
-  .item-price{text-decoration:line-through;color:#aaa;font-size:12px;}
+  .item-price{color:#aaa;font-size:12px;}
   .item-free{color:#7b2d8b;font-weight:700;font-size:20px;margin-bottom:8px;}
   .add-btn{width:100%;background:#7b2d8b;color:#fff;border:none;border-radius:6px;padding:9px;font-size:13px;font-weight:700;cursor:pointer;}
   .add-btn:hover{background:#c77dff;color:#fff;}
@@ -76,7 +76,7 @@
 
 <div class="svc-hero">
   <h1>🐾 DopaPet</h1>
-  <p>Premium food, toys & accessories for your furry family. All spoiling, zero spending.</p>
+  <p>Premium food, toys & accessories for your furry family. All pretend spoiling, zero spending, nothing ships.</p>
   <button class="svc-hero-btn" onclick="showToast('🐾 Your pet is going to love this! Order placed. Cost: $0.00');launchConfetti();">Shop for Pets — Free</button>
 </div>
 
@@ -134,7 +134,7 @@ function renderPets(arr, id) {
         <div class="item-name">${p.name}</div>
         <div class="item-sub">${p.sub}</div>
         <div class="item-stars">★★★★★ ${p.stars}</div>
-        <div class="item-price">Was: $${p.price}.00</div>
+        <div class="item-price">Pretend price: $${p.price}</div>
         <div class="item-free">FREE</div>
         <button class="add-btn" onclick="addPet('${p.name}')">Add to Cart</button>
       </div>

@@ -99,7 +99,7 @@
 .pcard-title{font-size:13px;color:#1C1433;line-height:1.4;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .pcard-stars{color:#A98BFF;font-size:12px;margin-bottom:2px;}
 .pcard-reviews{color:#5B3FD0;font-size:11px;margin-bottom:4px;}
-.pcard-price-orig{text-decoration:line-through;color:#565959;font-size:11px;}
+.pcard-price-orig{color:#565959;font-size:11px;}
 .pcard-free{color:#C8104F;font-weight:700;font-size:18px;}
 .pcard-prime{color:#5B3FD0;font-size:11px;font-weight:700;}
 
@@ -228,7 +228,7 @@
       <div id="pbPitch">
         <p class="pb-lead">Go on. You want this.</p>
         <h1 id="pbTitle">LuxCraft Structured Tote Bag</h1>
-        <div class="pb-price" id="pbPrice" aria-label="Was $395, now $0"><s id="pbWas">$395</s><strong>$0</strong></div>
+        <div class="pb-price" id="pbPrice" aria-label="Pretend price $395, yours for $0"><s id="pbWas">$395</s><strong>$0</strong></div>
         <button type="button" class="pb-buy" id="pbBuy">Buy it for $0</button>
         <button type="button" class="pb-next" id="pbNext">Not tempted? Show me something else</button>
         <p class="pb-fine">Dopazon is a pretend store. One tap places a fake order. Nothing ships, nothing is charged, no account needed.</p>
@@ -478,7 +478,7 @@ function renderRow(containerId, items){
       <div class="pcard-title"><a class="card-link" href="product.html?id=${encodeURIComponent(p.id)}">${escHtml(p.title)}</a></div>
       <div class="pcard-stars">${'★'.repeat(Math.floor(p.stars))}${'☆'.repeat(5-Math.floor(p.stars))}</div>
       <div class="pcard-reviews">Joke rating</div>
-      <div class="pcard-price-orig">Was $${p.price.toLocaleString()}</div>
+      <div class="pcard-price-orig">Pretend price $${p.price.toLocaleString()}</div>
       <div class="pcard-free">FREE</div>
       <div class="pcard-prime">✓ Free forever</div>
     </div>`).join('');
@@ -509,7 +509,7 @@ function showTempt(n, focusBuy){
   img.alt=shortTitle(p.title);
   document.getElementById('pbTitle').textContent=shortTitle(p.title);
   document.getElementById('pbWas').textContent=money(p.price);
-  document.getElementById('pbPrice').setAttribute('aria-label',`Was ${money(p.price)}, now $0`);
+  document.getElementById('pbPrice').setAttribute('aria-label',`Pretend price ${money(p.price)}, yours for $0`);
   document.getElementById('pbStamp').hidden=true;
   document.getElementById('pbPitch').hidden=false;
   document.getElementById('pbDone').hidden=true;

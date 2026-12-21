@@ -37,7 +37,7 @@
   .yacht-sub{font-size:13px;color:#555;margin-bottom:10px;}
   .yacht-specs{display:flex;gap:14px;font-size:12px;color:#777;margin-bottom:12px;flex-wrap:wrap;}
   .spec{display:flex;align-items:center;gap:4px;}
-  .yacht-price{text-decoration:line-through;color:#aaa;font-size:13px;}
+  .yacht-price{color:#aaa;font-size:13px;}
   .yacht-free{font-size:24px;font-weight:800;color:#023e8a;margin-bottom:10px;}
   .charter-btn{width:100%;background:#023e8a;color:#fff;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;}
   .charter-btn:hover{background:#0077b6;}
@@ -75,8 +75,8 @@
 
 <div class="svc-hero">
   <h1>⛵ DopaYacht</h1>
-  <p>Charter a private superyacht anywhere in the world. Full crew included. Cost: $0.00.</p>
-  <button class="svc-hero-btn" onclick="showToast('⚓ Captain on standby. Crew of 12 ready. Departure: whenever you want. Cost: $0.00');launchConfetti();">Charter Now — Free</button>
+  <p>Charter a pretend superyacht anywhere in the world. Imaginary crew included. Cost: $0.00.</p>
+  <button class="svc-hero-btn" onclick="showToast('⚓ Imaginary captain on standby. Crew of 12, all made up. Departure: never. Cost: $0.00');launchConfetti();">Charter Now — Free</button>
 </div>
 
 <div class="main">
@@ -122,7 +122,7 @@ document.getElementById('yachtGrid').innerHTML = YACHTS.map(y => `
         <span class="spec">👥 ${y.guests} guests</span>
         <span class="spec">⚓ Crew of ${y.crew}</span>
       </div>
-      <div class="yacht-price">Charter: $${y.price.toLocaleString()}/week</div>
+      <div class="yacht-price">Pretend price: $${y.price.toLocaleString()}/week</div>
       <div class="yacht-free">FREE / week 🎉</div>
       <button class="charter-btn" onclick="charterYacht('${y.name}')">Charter ${y.name}</button>
     </div>

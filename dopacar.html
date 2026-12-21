@@ -36,7 +36,7 @@
   .ride-type{font-size:18px;font-weight:700;margin-bottom:4px;}
   .ride-sub{font-size:13px;color:#555;margin-bottom:8px;}
   .ride-meta{display:flex;gap:12px;font-size:12px;color:#777;margin-bottom:12px;}
-  .ride-price{text-decoration:line-through;color:#aaa;font-size:13px;}
+  .ride-price{color:#aaa;font-size:13px;}
   .ride-free{color:#1a1a2e;font-weight:700;font-size:22px;margin-bottom:10px;}
   .book-btn{width:100%;background:#1a1a2e;color:#fff;border:none;border-radius:6px;padding:10px;font-size:14px;font-weight:700;cursor:pointer;}
   .book-btn:hover{background:#A98BFF;color:#1C1433;}
@@ -122,7 +122,7 @@ function renderRides(arr, id) {
         <div class="ride-type">${r.type}</div>
         <div class="ride-sub">${r.sub}</div>
         <div class="ride-meta"><span>🕐 ${r.eta}</span><span>👤 ${r.seats} seats</span></div>
-        <div class="ride-price">Est. price: $${r.price}</div>
+        <div class="ride-price">Pretend price: $${r.price}</div>
         <div class="ride-free">FREE 🎉</div>
         <button class="book-btn" onclick="bookRide('${r.type}','${r.eta}')">Book ${r.type}</button>
       </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DopaLuxury — Mansions Free of Charge | Dopazon</title>
+<title>DopaLuxury — Pretend Mansions for $0 (Parody) | Dopazon</title>
 <meta name="description" content="DopaLuxury: mansions and luxury goods free of charge. A Dopazon parody service.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://www.dopazon.com/dopaluxury.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dopazon">
-<meta property="og:title" content="DopaLuxury — Mansions Free of Charge | Dopazon">
+<meta property="og:title" content="DopaLuxury — Pretend Mansions for $0 (Parody) | Dopazon">
 <meta property="og:description" content="DopaLuxury: mansions and luxury goods free of charge. A Dopazon parody service.">
 <meta property="og:image" content="https://www.dopazon.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -36,7 +36,7 @@
   .house-name{font-size:17px;font-weight:700;margin-bottom:4px;}
   .house-loc{font-size:13px;color:#777;margin-bottom:10px;}
   .house-specs{display:flex;gap:14px;font-size:12px;color:#555;margin-bottom:12px;flex-wrap:wrap;}
-  .house-price{text-decoration:line-through;color:#aaa;font-size:13px;}
+  .house-price{color:#aaa;font-size:13px;}
   .house-free{font-size:26px;font-weight:800;color:#8b2500;margin-bottom:10px;}
   .buy-btn{width:100%;background:#8b2500;color:#fff;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;}
   .buy-btn:hover{background:#A98BFF;color:#1C1433;}
@@ -74,8 +74,8 @@
 
 <div class="svc-hero">
   <h1>🏰 DopaLuxury</h1>
-  <p>Beverly Hills mansions. Malibu beach houses. Tuscan villas. All yours — all free.</p>
-  <button class="svc-hero-btn" onclick="showToast('🏰 Property deeded to you! Moving truck en route. Total paid: $0.00');launchConfetti();">Browse Estates — Free</button>
+  <p>Beverly Hills mansions. Malibu beach houses. Tuscan villas. All yours, all imaginary, all $0.</p>
+  <button class="svc-hero-btn" onclick="showToast('🏰 Pretend deed signed! Moving truck: imaginary. Total paid: $0.00');launchConfetti();">Browse Estates — Free</button>
 </div>
 
 <div class="main">
@@ -120,7 +120,7 @@ document.getElementById('houseGrid').innerHTML = HOUSES.map(h => `
         <span>📐 ${h.sqft.toLocaleString()} sqft</span>
         ${h.pool?'<span>🏊 Pool</span>':''}
       </div>
-      <div class="house-price">List price: $${h.price.toLocaleString()}</div>
+      <div class="house-price">Pretend price: $${h.price.toLocaleString()}</div>
       <div class="house-free">FREE 🎉</div>
       <button class="buy-btn" onclick="buyHouse('${h.name}')">Buy This Property</button>
     </div>

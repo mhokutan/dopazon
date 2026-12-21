@@ -38,7 +38,7 @@
   .item-info{padding:12px;}
   .item-name{font-size:13px;font-weight:700;margin-bottom:2px;line-height:1.3;}
   .item-weight{font-size:11px;color:#777;margin-bottom:6px;}
-  .item-price{text-decoration:line-through;color:#aaa;font-size:12px;}
+  .item-price{color:#aaa;font-size:12px;}
   .item-free{color:#d62828;font-weight:700;font-size:18px;margin-bottom:6px;}
   .add-btn{width:100%;background:#d62828;color:#fff;border:none;border-radius:6px;padding:8px;font-size:12px;font-weight:700;cursor:pointer;}
   .add-btn:hover{background:#f77f00;}
@@ -139,7 +139,7 @@ document.getElementById('itemGrid').innerHTML = ITEMS.map(i => `
     <div class="item-info">
       <div class="item-name">${i.name}</div>
       <div class="item-weight">${i.weight}</div>
-      <div class="item-price">$${i.price}.00</div>
+      <div class="item-price">Pretend price: $${i.price}</div>
       <div class="item-free">FREE</div>
       <button class="add-btn" onclick="addItem('${i.name}')">Add to Cart</button>
     </div>

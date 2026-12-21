@@ -57,7 +57,7 @@
   .drop-title{font-size:18px;font-weight:700;margin-bottom:6px;line-height:1.3;}
   .drop-desc{font-size:13px;color:#555;margin-bottom:10px;line-height:1.5;}
   .drop-price-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;}
-  .drop-original{font-size:14px;color:#565959;text-decoration:line-through;}
+  .drop-original{font-size:14px;color:#565959;}
   .drop-free{font-size:28px;font-weight:700;color:#C8104F;}
   .drop-savings{font-size:13px;color:#C8104F;}
   .drop-prime{color:#5B3FD0;font-size:13px;font-weight:700;}
@@ -94,11 +94,6 @@
   /* Sidebar */
   .sidebar-widget{background:#fff;border-radius:4px;padding:15px;margin-bottom:15px;}
   .sidebar-widget h3{font-size:14px;font-weight:700;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #eee;}
-  .notify-form{display:flex;flex-direction:column;gap:8px;}
-  .notify-input{border:1px solid #aaa;border-radius:4px;padding:8px;font-size:13px;outline:none;}
-  .notify-input:focus{border-color:#A98BFF;}
-  .notify-btn{background:#A98BFF;border:none;border-radius:4px;padding:9px;font-size:13px;font-weight:700;cursor:pointer;}
-  .notify-btn:hover{background:#9677FF;}
   .prev-winner{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eee;font-size:13px;}
   .prev-winner:last-child{border:none;}
   @media(max-width:900px){.drops-main{grid-template-columns:1fr;}.drop-card{grid-template-columns:1fr;}.drop-img{height:180px;}}
@@ -175,14 +170,6 @@
 
   <!-- Sidebar -->
   <aside>
-    <div class="sidebar-widget" style="background:#C8104F;color:#fff;">
-      <h3 style="color:#fff;border-color:rgba(255,255,255,0.3);">⚡ Don't Miss Tomorrow</h3>
-      <p style="font-size:13px;color:#ffcdd2;margin-bottom:12px;">Get notified when new drops go live. It's free. Everything is.</p>
-      <div class="notify-form">
-        <input class="notify-input" type="email" id="notifyEmail" aria-label="Your email" placeholder="your@email.com">
-        <button class="notify-btn" onclick="subscribeNotify()" style="background:#FF4F8B;color:#1C1433;">Notify Me 🔔</button>
-      </div>
-    </div>
     <div class="sidebar-widget">
       <h3>🏆 This Week's Top Drops</h3>
       <div id="topDrops"></div>
@@ -289,9 +276,9 @@ function dropCard(d, idx) {
       <div class="drop-title">${d.title}</div>
       <div class="drop-desc">${d.desc}</div>
       <div class="drop-price-row">
-        <span class="drop-original">Was: $${d.price.toLocaleString()}.00</span>
+        <span class="drop-original">Pretend price: $${d.price.toLocaleString()}</span>
         <span class="drop-free">FREE</span>
-        <span class="drop-savings">Save $${d.price.toLocaleString()} (100%)</span>
+        <span class="drop-savings">Not spent: $${d.price.toLocaleString()}</span>
       </div>
       <div class="drop-prime">✓ Free fake delivery by 8pm</div>
       <div style="font-size:12px;color:#C8104F;margin:8px 0;font-weight:700;">🔥 ${viewers.toLocaleString()} people viewing this right now</div>
@@ -425,13 +412,9 @@ function updateStats() {
   document.getElementById('totalSaved').textContent = '$'+saved.toLocaleString();
 }
 
-function subscribeNotify() {
-  const email = document.getElementById('notifyEmail').value;
-  if (!email || !email.includes('@')) { alert('Please enter a valid email.'); return; }
-  localStorage.setItem('dz_notify_email', email);
-  showToast('🔔 You\'re subscribed! We\'ll email when drops go live.');
-  document.getElementById('notifyEmail').value = '';
-}
+// The old "Notify Me" box kept the typed email in localStorage and never
+// sent it anywhere. The box is gone; clear what it stored.
+try { localStorage.removeItem('dz_notify_email'); } catch (e) {}
 
 function updateCartCount() {
   document.getElementById('cartCount').textContent = cart.length;
