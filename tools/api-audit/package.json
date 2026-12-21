@@ -1,0 +1,15 @@
+{
+  "name": "dopazon-api-audit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read-only content audit of the Dopazon site using the Claude API. Writes Markdown reports only.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dry-run": "node audit.mjs --dry-run",
+    "audit": "node audit.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.22.0"
+  }
+}
