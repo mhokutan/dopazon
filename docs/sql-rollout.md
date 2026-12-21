@@ -1,13 +1,23 @@
-# Pending SQL: rollout and rollback (one box)
+# SQL rollout and rollback (one box)
 
-Two migrations wait on branch `claude/dopazon-yasal`. Neither is applied.
-The owner approves each one; the CEO session asks. This file is in `docs/`,
+> **Status 2026-12-21: both applied** with the owner's approval, as reported
+> by the CEO session (not re-checked from the session that wrote this file):
+> - `fix_profiles_private.sql`: anon read of `profiles` now fails with 42501.
+> - `fix_seed_brands_2.sql`: `still_branded = 0`, 39 seeded rows changed;
+>   backup table `products_brand_fix_backup_20261221` kept. Drop it after
+>   2027-01-20 if no rollback was needed.
+> - Supabase region: East US (North Virginia), so "United States" in
+>   `privacy.html` is right.
+>
+> The table below stays as the rollback reference.
+
+Two migrations from branch `claude/dopazon-yasal`. This file is in `docs/`,
 which `.vercelignore` keeps off the site. Run everything in the Supabase SQL
 editor of project `jtsifootrchbsgrldfxk` (check the ref in the URL first).
 
 | | 1. `fix_profiles_private.sql` | 2. `fix_seed_brands_2.sql` |
 |---|---|---|
-| What it does | `profiles` readable only by the signed-in owner of the row; anon loses SELECT. Today anyone with the public key can list every display name, streak and last check-in day. | Rewrites brand words in **seeded** products only (`user_id IS NULL`): title, description, store_name. No ids, prices or user rows. |
+| What it does | `profiles` readable only by the signed-in owner of the row; anon loses SELECT. Before it, anyone with the public key could list every display name, streak and last check-in day. | Rewrites brand words in **seeded** products only (`user_id IS NULL`): title, description, store_name. No ids, prices or user rows. |
 | Depends on | Nothing. Independent of the site deploy (no page reads other users' profiles). | Nothing in the DB. Best after the branch is live, so site copy and DB copy match. |
 | Order | **First.** It closes a data exposure. | **Second.** Cosmetic and legal risk, no data exposure. |
 | Before | Read the file. Note the current policy: `SELECT policyname, roles, qual FROM pg_policies WHERE schemaname='public' AND tablename='profiles';` (expect `profiles_select`, `{public}`, `true`). | Run only section 1 (the two SELECTs) and read the list. If a user row (`user_id IS NOT NULL`) shows a brand, stop: those need the owner's call. |

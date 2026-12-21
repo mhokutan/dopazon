@@ -53,7 +53,11 @@ Tables: `products` (1000 seeded rows with `user_id IS NULL` + user-created rows)
 `feedback`, `orders`, `wishlist`; view `my_savings`.
 
 RLS model — keep it this way:
-- Public read: `products`, `stores`, `profiles`, `confessions`, `suggestions`.
+- Public read: `products`, `stores`, `confessions`, `suggestions`.
+- `profiles` (display name, streak, last_drop) is **owner-only read**: policy
+  `profiles_select` is `TO authenticated USING (auth.uid() = id)` and anon has
+  no SELECT (`fix_profiles_private.sql`, applied 2026-12-21). Nothing on the
+  site reads another user's profile; keep it that way.
 - Owner-only write: `products`/`stores` (`auth.uid() = user_id`), `profiles` (`= id`).
 - **Strictly private**: `orders`, `wishlist` (select/insert/delete only own rows).
 - `feedback` is **write-only** for anon — nobody can read it through the API,
@@ -74,7 +78,9 @@ point at the caller's own store; applied 2026-10-12, verified in pg_policies),
 `harden_rpcs_and_limits.sql` (definer RPC grants, insert checks, size limits),
 `fix_brand_photos.sql` + `fix_seed_titles.sql` (seeded rows only: branded or
 wrong photos replaced from checked pools or set NULL, brand-like names
-removed; applied 2026-10-12). `supabase_schema.sql` and
+removed; applied 2026-10-12), `fix_profiles_private.sql` and
+`fix_seed_brands_2.sql` (applied 2026-12-21; the second left a backup table
+`products_brand_fix_backup_20261221`, see `docs/sql-rollout.md`). `supabase_schema.sql` and
 `feedback_schema.sql` are deprecated stubs — do not run them.
 
 ## Rules learned the hard way

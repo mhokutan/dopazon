@@ -8,7 +8,9 @@
     { "source": "/account", "destination": "/account.html" },
     { "source": "/orders", "destination": "/orders.html" },
     { "source": "/wishlist", "destination": "/wishlist.html" },
-    { "source": "/mystore", "destination": "/mystore.html" }
+    { "source": "/mystore", "destination": "/mystore.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/terms", "destination": "/terms.html" }
   ],
   "headers": [
     {
