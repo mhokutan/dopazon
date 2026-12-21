@@ -10,7 +10,18 @@
     { "source": "/wishlist", "destination": "/wishlist.html" },
     { "source": "/mystore", "destination": "/mystore.html" },
     { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/terms", "destination": "/terms.html" }
+    { "source": "/terms", "destination": "/terms.html" },
+    { "source": "/dopaair", "destination": "/dopaair.html" },
+    { "source": "/dopabook", "destination": "/dopabook.html" },
+    { "source": "/dopacar", "destination": "/dopacar.html" },
+    { "source": "/dopafood", "destination": "/dopafood.html" },
+    { "source": "/dopagame", "destination": "/dopagame.html" },
+    { "source": "/dopagym", "destination": "/dopagym.html" },
+    { "source": "/dopahealth", "destination": "/dopahealth.html" },
+    { "source": "/dopaluxury", "destination": "/dopaluxury.html" },
+    { "source": "/dopamarket", "destination": "/dopamarket.html" },
+    { "source": "/dopapet", "destination": "/dopapet.html" },
+    { "source": "/dopayacht", "destination": "/dopayacht.html" }
   ],
   "headers": [
     {
