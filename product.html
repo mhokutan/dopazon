@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dopazon — Product Detail</title>
+<title>A $0 Pretend Product | Dopazon</title>
 <meta name="description" content="Get it for $0 on Dopazon, the pretend store. Add to cart, check out free, keep the money. Nothing ships.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dopazon">
-<meta property="og:title" content="Dopazon — Product Detail">
+<meta property="og:title" content="A $0 Pretend Product | Dopazon">
 <meta property="og:description" content="Get it for $0 on Dopazon, the pretend store. Add to cart, check out free, keep the money. Nothing ships.">
 <meta property="og:image" content="https://www.dopazon.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -168,7 +168,7 @@
       <span class="info-badge badge-hot" id="badgeExtra">BESTSELLER</span>
       <span class="info-badge badge-new">100% FREE</span>
     </div>
-    <h1 class="product-title" id="productTitle">Loading product...</h1>
+    <h1 class="product-title" id="productTitle">Pretend product: add it to your cart for $0</h1>
     <div class="rating-row">
       <span class="stars-big" id="starsDisplay">★★★★★</span>
       <span class="rating-num" id="ratingNum" onclick="scrollToReviews()">4.5</span>
@@ -392,12 +392,17 @@ function enrichProduct(p) {
 }
 
 function renderProduct(p) {
-  document.title = `Dopazon — ${p.title}`;
+  document.title = `${p.title} | $0 on Dopazon (parody)`;
+  document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
   // One HTML file serves every product, so canonical/description are set here.
   const canon = document.createElement('link');
   canon.rel = 'canonical';
   canon.href = 'https://www.dopazon.com/product?id=' + encodeURIComponent(p.id);
   document.head.appendChild(canon);
+  const ogUrl = document.createElement('meta');
+  ogUrl.setAttribute('property', 'og:url');
+  ogUrl.setAttribute('content', canon.href);
+  document.head.appendChild(ogUrl);
   document.querySelector('meta[name="description"]')?.setAttribute('content',
     `${p.title}: yours for $0 on Dopazon, the pretend store. Add to cart, check out free, keep the money. Nothing ships.`);
   const mainImgEl = document.getElementById('mainEmoji');

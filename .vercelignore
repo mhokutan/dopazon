@@ -18,3 +18,7 @@ README.md
 .gitignore
 .env*
 .vercelignore
+
+# Audit tooling and reports (branch claude/api-audit). Internal only.
+tools/
+docs/

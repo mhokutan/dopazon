@@ -85,11 +85,11 @@
 
 <div class="main">
   <div class="search-box">
-    <div><label>From</label><input type="text" value="New York (JFK)" placeholder="Origin"></div>
-    <div><label>To</label><input type="text" value="Tokyo (NRT)" placeholder="Destination"></div>
-    <div><label>Depart</label><input type="date"></div>
-    <div><label>Return</label><input type="date"></div>
-    <div><label>Class</label><select><option>First Class</option><option>Business</option><option>Economy</option></select></div>
+    <div><label for="airFrom">From</label><input id="airFrom" type="text" value="New York (JFK)" placeholder="Origin"></div>
+    <div><label for="airTo">To</label><input id="airTo" type="text" value="Tokyo (NRT)" placeholder="Destination"></div>
+    <div><label for="airDepart">Depart</label><input id="airDepart" type="date"></div>
+    <div><label for="airReturn">Return</label><input id="airReturn" type="date"></div>
+    <div><label for="airClass">Class</label><select id="airClass"><option>First Class</option><option>Business</option><option>Economy</option></select></div>
     <button onclick="showToast('🔍 Searching 847 airlines... all flights are FREE!');launchConfetti();">Search Flights</button>
   </div>
 

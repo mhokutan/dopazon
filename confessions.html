@@ -116,15 +116,15 @@
     <div class="confession-form-box">
       <h3>🤫 Add Your Confession</h3>
       <div class="form-group">
-        <label>What did you almost buy?</label>
+        <label for="confItem">What did you almost buy?</label>
         <input type="text" id="confItem" placeholder="e.g. Wireless noise-cancelling headphones">
       </div>
       <div class="form-group">
-        <label>How much would you have spent? ($)</label>
+        <label for="confAmount">How much would you have spent? ($)</label>
         <input type="number" id="confAmount" placeholder="249" min="1">
       </div>
       <div class="form-group">
-        <label>Category</label>
+        <label for="confCat">Category</label>
         <select id="confCat">
           <option value="electronics">📱 Electronics</option>
           <option value="fashion">👗 Fashion</option>
@@ -137,7 +137,7 @@
         </select>
       </div>
       <div class="form-group">
-        <label>Your story</label>
+        <label for="confStory">Your story</label>
         <textarea id="confStory" rows="3" placeholder="It was 2am, I had 14 tabs open..."></textarea>
       </div>
       <div class="form-group">
@@ -151,7 +151,7 @@
         </div>
       </div>
       <div class="form-group">
-        <label>Your name (optional)</label>
+        <label for="confUsername">Your name (optional)</label>
         <input type="text" id="confUsername" placeholder="Anonymous Shopper">
       </div>
       <div class="error-msg" id="formError"></div>
