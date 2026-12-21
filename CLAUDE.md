@@ -192,7 +192,7 @@ Funnel events use GA4's ecommerce shape with `currency: 'USD'`, `value: 0`
 |---|---|---|
 | `add_to_cart` | shop, product, drops, wishlist, orders (buy again), home one-tap | `item_list_name` = `shop` / `product` / `daily_drops` / `wishlist` / `wishlist_all` / `buy_again` / `home_one_tap` |
 | `begin_checkout` | cart panel opens with items; home one-tap | |
-| `purchase` | free order placed (shop "Place Your Free Order", home "Buy it for $0") | `transaction_id` = order ref `DZ-...` |
+| `purchase` | free order placed (shop "Check out for $0", home "Buy it for $0") | `transaction_id` = order ref `DZ-...` |
 | `sign_up` | account created (index or shop form), even before email confirmation | `method: 'email'` |
 | `login` | password sign-in | `method: 'email'` |
 | `affiliate_click` | any `a[rel~=sponsored][href*=amazon.]` (delegated listener) | `placement` (`banner` / `buy_box` / `vote_yes`), `item_id`, `item_name`, `link_domain`, `affiliate_tag` |
